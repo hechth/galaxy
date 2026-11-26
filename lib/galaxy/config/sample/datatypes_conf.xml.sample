@@ -363,6 +363,7 @@
         <infer_from suffix="zarr" />
     </datatype>
     <datatype extension="ome_zarr" type="galaxy.datatypes.images:OMEZarr" />
+    <datatype extension="alabaster" type="galaxy.datatypes.alabaster:Alabaster" description="An alabaster bundle directory of Bioconductor object artifacts, e.g. SummarizedExperiment or DataFrame" description_url="https://bioconductor.org/packages/release/bioc/vignettes/alabaster.base/inst/doc/userguide.html"/>
     <datatype extension="yaml" type="galaxy.datatypes.text:Yaml" display_in_upload="true" />
     <!-- Proteomics Datatypes -->
     <datatype extension="mrm" type="galaxy.datatypes.tabular:Tabular" display_in_upload="true" subclass="true"/>
