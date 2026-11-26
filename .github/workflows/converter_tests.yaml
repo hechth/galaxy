@@ -59,7 +59,9 @@ jobs:
       - name: Lint converters
         run: |
           mapfile -t TOOL_ARRAY < tool_list.txt
-          planemo lint --skip CitationsMissing,HelpEmpty,HelpMissing --report_level warn "${TOOL_ARRAY[@]}"
+          # Validate against the checkout's datatypes, not the (possibly older)
+          # sample conf bundled with the installed galaxy-tool-util release.
+          DATATYPES_CONF='galaxy root'/lib/galaxy/config/sample/datatypes_conf.xml.sample planemo lint --skip CitationsMissing,HelpEmpty,HelpMissing --report_level warn "${TOOL_ARRAY[@]}"
       - name: Run tests
         run: |
           mapfile -t TOOL_ARRAY < tool_list.txt

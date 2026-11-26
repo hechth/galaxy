@@ -22,6 +22,7 @@
             <option value="directory">directory</option>
             <option value="zarr">zarr</option>
             <option value="ome_zarr">ome_zarr</option>
+            <option value="alabaster">alabaster</option>
         </param>
     </inputs>
     <outputs provided_metadata_file="metadata_json">
@@ -66,6 +67,22 @@
                 <extra_files name="dir1/file3">
                     <assert_contents>
                         <has_text text="subdirfile"/>
+                    </assert_contents>
+                </extra_files>
+            </output>
+        </test>
+        <test>
+            <param name="input1" ftype="zip" value="test_alabaster_bundle.zip"/>
+            <param name="__target_datatype__" value="alabaster"/>
+            <output name="output1" ftype="alabaster">
+                <extra_files name="OBJECT">
+                    <assert_contents>
+                        <has_text text="data_frame"/>
+                    </assert_contents>
+                </extra_files>
+                <extra_files name="other_columns/1/OBJECT">
+                    <assert_contents>
+                        <has_text text="data_frame"/>
                     </assert_contents>
                 </extra_files>
             </output>
